@@ -18,20 +18,25 @@ export function ProjectRow({ project, index, isExpanded, isHovered, isRevealed, 
       >
         <div className="project-row-left">
           <span className="project-index">{String(index + 1).padStart(2, '0')}</span>
-          <span className="project-title" style={{ color: isHovered ? 'var(--accent)' : 'var(--text)' }}>
+          <h3 className="project-title" style={{ color: isHovered ? 'var(--accent)' : 'var(--text)' }}>
             {project.title}
-          </span>
+          </h3>
         </div>
-        <span
+        {/* No onClick: the click bubbles to the row. The button makes it keyboard reachable. */}
+        <button
+          type="button"
           className="project-toggle"
+          aria-expanded={isExpanded}
+          aria-label={`${project.title} details`}
           style={{ transform: isExpanded ? 'rotate(45deg)' : 'rotate(0deg)' }}
         >
           +
-        </span>
+        </button>
       </div>
 
       <div
         className="project-panel"
+        inert={isExpanded ? undefined : ''}
         style={{
           maxHeight: isExpanded ? '480px' : '0px',
           opacity: isExpanded ? 1 : 0,

@@ -1,45 +1,23 @@
 const HERO_LINES = ['Sukrit Saha', 'builds user experiences.'];
 
-function metaStyle(loaded, delay) {
-  return {
-    opacity: loaded ? 1 : 0,
-    transform: loaded ? 'translateY(0)' : 'translateY(16px)',
-    transition: `opacity .8s cubic-bezier(.16,1,.3,1) ${delay}s, transform .8s cubic-bezier(.16,1,.3,1) ${delay}s`,
-  };
-}
-
-export function Hero({ loaded }) {
+// Deliberately static: the hero is the largest paint, so any entrance animation delays it.
+export function Hero() {
   return (
     <section id="hero" className="hero">
-      <div className="hero-eyebrow" style={metaStyle(loaded, 0.1)}>
-        SOFTWARE ENGINEER · BENGALURU, INDIA
-      </div>
+      <div className="hero-eyebrow">SOFTWARE ENGINEER · BENGALURU, INDIA</div>
 
-      <div className="hero-headline">
-        {HERO_LINES.map((text, i) => {
-          const delay = 0.15 + i * 0.09;
-          return (
-            <div className="hero-line-mask" key={text}>
-              <div
-                className="hero-line"
-                style={{
-                  opacity: loaded ? 1 : 0,
-                  transform: loaded ? 'translateY(0)' : 'translateY(100%)',
-                  transition: `opacity .9s cubic-bezier(.16,1,.3,1) ${delay}s, transform .9s cubic-bezier(.16,1,.3,1) ${delay}s`,
-                }}
-              >
-                {text}
-              </div>
-            </div>
-          );
-        })}
-      </div>
+      <h1 className="hero-headline">
+        {HERO_LINES.map((text, i) => (
+          <span className="hero-line" key={text}>
+            {i > 0 && ' '}
+            {text}
+          </span>
+        ))}
+      </h1>
 
-      <div className="hero-subtext" style={metaStyle(loaded, 0.3)}>
-        Currently building at Sumeru Inc.
-      </div>
+      <div className="hero-subtext">Currently building at Sumeru Inc.</div>
 
-      <div className="hero-availability" style={metaStyle(loaded, 0.45)}>
+      <div className="hero-availability">
         <span className="availability-dot" />
         <span>Open to freelance work</span>
       </div>

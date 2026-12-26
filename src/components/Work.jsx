@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { PROJECTS } from '../data/projects';
 import { ProjectRow } from './ProjectRow';
 
-export function Work({ reveal, revealedIds, previewRef, isTouch }) {
+export function Work({ reveal, isRevealed, previewRef, isTouch }) {
   const [expandedIndex, setExpandedIndex] = useState(null);
   const [hoverIndex, setHoverIndex] = useState(null);
 
@@ -10,8 +10,8 @@ export function Work({ reveal, revealedIds, previewRef, isTouch }) {
 
   return (
     <section id="work" className="work-section">
-      <div className="work-header" style={reveal('work-header')}>
-        <span className="overline">({String(PROJECTS.length).padStart(2, '0')}) SELECTED WORK</span>
+      <div className="work-header" data-reveal-id="work-header" style={reveal('work-header')}>
+        <h2 className="overline">({String(PROJECTS.length).padStart(2, '0')}) SELECTED WORK</h2>
         <span className="work-header-range">2023 — 2026</span>
       </div>
 
@@ -22,7 +22,7 @@ export function Work({ reveal, revealedIds, previewRef, isTouch }) {
           index={i}
           isExpanded={expandedIndex === i}
           isHovered={hoverIndex === i}
-          isRevealed={revealedIds.has(`row-${i}`)}
+          isRevealed={isRevealed(`row-${i}`)}
           onToggle={() => setExpandedIndex((cur) => (cur === i ? null : i))}
           onEnter={() => setHoverIndex(i)}
           onLeave={() => setHoverIndex(null)}

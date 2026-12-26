@@ -2,7 +2,7 @@ export function Contact({ reveal }) {
   return (
     <section id="contact" className="contact-section">
       <div data-reveal-id="contact-block" style={reveal('contact-block')}>
-        <span className="overline">(03) CONTACT</span>
+        <h2 className="overline">(03) CONTACT</h2>
         <div className="contact-mail-row">
           <a
             href="mailto:sukritsaha27@gmail.com?subject=Hey%20Sukrit"

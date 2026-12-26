@@ -8,11 +8,10 @@
 /* Grain */
 .grain-layer {
   position: fixed;
-  inset: 0;
+  inset: 0 -200px 0 0; /* one tile wider, so the drift is a compositor-only transform */
   pointer-events: none;
   z-index: 999;
   opacity: 0.4;
-  background-image: url('/grain.png');
   background-size: 200px 200px;
   animation: grainShift 55s linear infinite;
 }
@@ -48,7 +47,7 @@
 }
 
 .cursor-ring-label {
-  font: 600 9px 'Instrument Sans', sans-serif;
+  font: 600 9px var(--sans);
   letter-spacing: 0.08em;
   color: var(--text);
   white-space: nowrap;
@@ -60,26 +59,6 @@
 
 .cursor-ring--label .cursor-ring-label {
   color: var(--bg);
-}
-
-/* Preloader */
-.preloader {
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  background: var(--bg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
-}
-
-.preloader-text {
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-weight: 700;
-  font-size: clamp(2rem, 7vw, 3.5rem);
-  color: var(--text);
-  transition: opacity 0.5s ease;
 }
 
 /* Nav */
@@ -100,7 +79,7 @@
 }
 
 .nav-wordmark {
-  font-family: 'Instrument Sans', sans-serif;
+  font-family: var(--sans);
   font-weight: 600;
   font-size: 13px;
   letter-spacing: 0.06em;
@@ -113,7 +92,7 @@
 }
 
 .nav-links a {
-  font-family: 'Instrument Sans', sans-serif;
+  font-family: var(--sans);
   font-weight: 500;
   font-size: 13px;
   letter-spacing: 0.04em;
@@ -131,7 +110,7 @@
 }
 
 .hero-eyebrow {
-  font-family: 'Instrument Sans', sans-serif;
+  font-family: var(--sans);
   font-weight: 500;
   font-size: clamp(11px, 1vw, 13px);
   letter-spacing: 0.14em;
@@ -140,16 +119,14 @@
 }
 
 .hero-headline {
-  overflow: hidden;
-}
-
-.hero-line-mask {
+  margin: 0;
   overflow: hidden;
 }
 
 .hero-line {
-  padding-bottom: 0.14em; /* room for descenders inside the mask */
-  font-family: 'Bricolage Grotesque', sans-serif;
+  display: block;
+  padding-bottom: 0.14em;
+  font-family: var(--display);
   font-weight: 600;
   font-size: clamp(2.6rem, 8.4vw, 6.4rem);
   line-height: 0.98;
@@ -160,7 +137,7 @@
 .hero-subtext {
   max-width: 460px;
   margin-top: clamp(24px, 4vw, 40px);
-  font-family: 'Instrument Sans', sans-serif;
+  font-family: var(--sans);
   font-size: clamp(15px, 1.6vw, 17px);
   line-height: 1.55;
   color: var(--muted);
@@ -174,7 +151,7 @@
 }
 
 .hero-availability span:last-child {
-  font-family: 'Instrument Sans', sans-serif;
+  font-family: var(--sans);
   font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.02em;
@@ -199,7 +176,7 @@
 }
 
 .scroll-cue span:first-child {
-  font-family: 'Instrument Sans', sans-serif;
+  font-family: var(--sans);
   font-size: 11px;
   letter-spacing: 0.16em;
   color: var(--muted);
@@ -214,7 +191,8 @@
 
 /* Shared overline */
 .overline {
-  font-family: 'Instrument Sans', sans-serif;
+  margin: 0;
+  font-family: var(--sans);
   font-weight: 600;
   font-size: clamp(12px, 1.1vw, 14px);
   letter-spacing: 0.1em;
@@ -236,7 +214,7 @@
 }
 
 .work-header-range {
-  font-family: 'Instrument Sans', sans-serif;
+  font-family: var(--sans);
   font-size: 13px;
   color: var(--muted);
 }
@@ -257,7 +235,7 @@
 }
 
 .project-index {
-  font-family: 'Instrument Sans', sans-serif;
+  font-family: var(--sans);
   font-size: 13px;
   color: var(--muted);
   width: 28px;
@@ -265,7 +243,8 @@
 }
 
 .project-title {
-  font-family: 'Bricolage Grotesque', sans-serif;
+  margin: 0;
+  font-family: var(--display);
   font-weight: 500;
   font-size: clamp(1.7rem, 4vw, 2.9rem);
   letter-spacing: -0.01em;
@@ -273,6 +252,10 @@
 }
 
 .project-toggle {
+  padding: 0;
+  background: none;
+  font-family: inherit;
+  cursor: inherit;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -299,14 +282,14 @@
 }
 
 .project-meta {
-  font-family: 'Instrument Sans', sans-serif;
+  font-family: var(--sans);
   font-size: 13px;
   letter-spacing: 0.06em;
   color: var(--accent);
 }
 
 .project-blurb {
-  font-family: 'Instrument Sans', sans-serif;
+  font-family: var(--sans);
   font-size: clamp(15px, 1.6vw, 17px);
   line-height: 1.55;
   color: var(--text);
@@ -320,7 +303,7 @@
 }
 
 .tag {
-  font-family: 'Instrument Sans', sans-serif;
+  font-family: var(--sans);
   font-size: 12px;
   color: var(--muted);
   border: 1px solid var(--line);
@@ -335,7 +318,7 @@
 }
 
 .project-code-link {
-  font-family: 'Instrument Sans', sans-serif;
+  font-family: var(--sans);
   font-weight: 600;
   font-size: 13px;
   letter-spacing: 0.03em;
@@ -389,7 +372,7 @@
 }
 
 .about-statement {
-  font-family: 'Bricolage Grotesque', sans-serif;
+  font-family: var(--display);
   font-weight: 500;
   font-size: clamp(1.5rem, 3.4vw, 2.4rem);
   line-height: 1.35;
@@ -399,10 +382,34 @@
   margin: clamp(24px, 3vw, 36px) 0 clamp(48px, 6vw, 72px);
 }
 
-.toolkit-items {
+.about-list {
+  margin: 0 0 clamp(48px, 6vw, 72px);
+  padding: 0;
+  list-style: none;
+  max-width: 840px;
+}
+
+.about-list li {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 4px 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.about-list-key {
+  flex: 0 0 180px;
+  color: var(--muted);
+}
+
+.about-list-value {
+  flex: 1 1 280px;
+}
+
+.about-section > :last-child .about-list {
+  margin-bottom: 0;
 }
 
 /* Contact */
@@ -415,7 +422,7 @@
 }
 
 .contact-mail {
-  font-family: 'Bricolage Grotesque', sans-serif;
+  font-family: var(--display);
   font-weight: 600;
   font-size: clamp(2rem, 6.5vw, 4.6rem);
   color: var(--text);
@@ -441,7 +448,7 @@
 }
 
 .contact-links a {
-  font-family: 'Instrument Sans', sans-serif;
+  font-family: var(--sans);
   font-weight: 500;
   font-size: 14px;
   display: inline-block;
@@ -457,13 +464,13 @@
 }
 
 .footer-copy {
-  font-family: 'Instrument Sans', sans-serif;
+  font-family: var(--sans);
   font-size: 12px;
   color: var(--muted);
 }
 
 .footer-top {
-  font-family: 'Instrument Sans', sans-serif;
+  font-family: var(--sans);
   font-size: 12px;
   font-weight: 500;
   display: inline-block;

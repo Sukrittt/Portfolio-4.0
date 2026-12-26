@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useSyncExternalStore } from 'react';
 
+const subscribe = () => () => {};
+const isTouch = () => window.matchMedia('(pointer: coarse)').matches;
+
+// The prerendered HTML assumes touch, so the custom cursor only appears once JS can drive it.
 export function useIsTouch() {
-  const [isTouch] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches
-  );
-  return isTouch;
+  return useSyncExternalStore(subscribe, isTouch, () => true);
 }

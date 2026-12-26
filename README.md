@@ -4,7 +4,7 @@ Single-page developer portfolio for Sukrit Saha — an "Awwwards minimal" redesi
 
 ## Stack
 
-- **Vite 8 + React 19** SPA
+- **Vite 8 + React 18** SPA
 - No CSS framework, no animation library, no router, no state library
 - All styling is plain CSS (`src/index.css` tokens + `src/App.css`)
 - Every interaction is a hand-rolled vanilla-JS hook driven by `requestAnimationFrame` and inline style transitions

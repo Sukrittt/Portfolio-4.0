@@ -36,7 +36,7 @@ export function ProjectRow({ project, index, isExpanded, isHovered, isRevealed, 
 
       <div
         className="project-panel"
-        inert={!isExpanded}
+        inert={isExpanded ? undefined : ''}
         style={{
           maxHeight: isExpanded ? '480px' : '0px',
           opacity: isExpanded ? 1 : 0,

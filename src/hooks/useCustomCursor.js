@@ -20,7 +20,11 @@ export function useCustomCursor(isTouch) {
         dotRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%,-50%)`;
       }
       if (previewRef.current) {
-        previewRef.current.style.transform = `translate3d(${e.clientX + 26}px, ${e.clientY + 26}px, 0)`;
+        // Stop at the viewport edges, or the preview is cut off near the right and bottom.
+        const { offsetWidth: w, offsetHeight: h } = previewRef.current;
+        const x = Math.min(e.clientX + 26, document.documentElement.clientWidth - w);
+        const y = Math.min(e.clientY + 26, window.innerHeight - h);
+        previewRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       }
     };
     window.addEventListener('mousemove', onMouseMove);

@@ -18,7 +18,7 @@ export const PROJECTS = [
     blurb: 'Classroom platform for assignments, notes, and discussions. Built solo.',
     tags: ['Next.js', 'TypeScript', 'tRPC', 'PostgreSQL'],
     code: 'https://github.com/Sukrittt/claspr',
-    link: 'https://claspr-three.vercel.app',
+    link: 'https://claspr.vercel.app',
     media: { type: 'video', src: '/projects/claspr.mp4' },
   },
   {

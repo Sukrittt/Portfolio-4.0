@@ -77,6 +77,13 @@ a:hover {
   color: var(--accent);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 @keyframes grainShift {
   0% {
     transform: translateX(0);

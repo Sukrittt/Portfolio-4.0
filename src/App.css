@@ -74,7 +74,6 @@
   padding: clamp(16px, 2.4vw, 26px) clamp(20px, 5vw, 56px);
   background: oklch(98% 0.004 90 / 0.72);
   backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid oklch(90% 0.004 90 / 0.6);
 }
 

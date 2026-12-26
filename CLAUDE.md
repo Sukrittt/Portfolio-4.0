@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A single-page developer portfolio for Sukrit Saha (sukritsaha27@gmail.com), built as an "Awwwards minimal" design: light warm-off-white theme, big grotesk typography, custom cursor, magnetic links, scroll-triggered reveals, and a film-grain overlay. The first screen is static on purpose: no preloader, no hero entrance animation, because those delay first paint.
 
-Stack: **Vite 5 + React 18 SPA**. No CSS framework, no animation library, no router, no state library — all styling is plain CSS (`index.css` tokens + `App.css`), and every interaction is a hand-rolled vanilla-JS hook driven by `requestAnimationFrame` and inline style transitions.
+Stack: **Vite 8 + React 18 SPA**. No CSS framework, no animation library, no router, no state library — all styling is plain CSS (`index.css` tokens + `App.css`), and every interaction is a hand-rolled vanilla-JS hook driven by `requestAnimationFrame` and inline style transitions.
 
 The full design spec lives in `design_handoff_portfolio/README.md` (plus a self-contained reference prototype at `design_handoff_portfolio/Portfolio.dc.html` you can open in a browser). That README is the authority on intended look/motion; the code is a high-fidelity implementation of it. Note the README is stale in places: its project list, rotating hero word, preloader, and inertia scroll no longer apply. The live source of truth for content is `src/data/projects.js`.
 

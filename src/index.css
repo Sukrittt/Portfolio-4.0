@@ -38,7 +38,7 @@
   --muted: oklch(52% 0.006 90);
   --line: oklch(90% 0.004 90);
   --wash: oklch(96% 0.004 90);
-  --accent: oklch(56% 0.1 145);
+  --accent: oklch(53% 0.1 145);
   --sans: 'Instrument Sans', 'Instrument Fallback', sans-serif;
   --display: 'Bricolage Grotesque', 'Bricolage Fallback', sans-serif;
 }
